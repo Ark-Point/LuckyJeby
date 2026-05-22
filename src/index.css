@@ -1,0 +1,87 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  --toss-blue: #3182F6;
+  --toss-blue-light: #EBF3FF;
+  --text-primary: #191F28;
+  --text-secondary: #4E5968;
+  --text-tertiary: #8B95A1;
+  --text-disabled: #B0B8C1;
+  --bg-primary: #F2F4F6;
+  --bg-warm: #FFF8E8;
+  --bg-card: #FFFFFF;
+  --gold: #E0A800;
+  --gold-light: #FFF6D6;
+  --border: rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --radius-lg: 20px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* Gold coin icon */
+.gc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFE066, #E0A800);
+  box-shadow: inset 0 -1.5px 0 rgba(0,0,0,0.12);
+  font-size: 10px;
+  font-weight: 800;
+  color: #8B6914;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.gc.lg {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+.gc.sm {
+  width: 14px;
+  height: 14px;
+  font-size: 8px;
+}
+
+/* AD badge — Toss style */
+.ad-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--toss-blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
