@@ -193,22 +193,25 @@ function App() {
     if (rewarded) { economy.addAdAttempt(); refreshEco(); haptic('success'); }
   }, [adLoading, refreshEco]);
 
-  const CLAIM_POINTS = 100;
+  const BASE_CLAIM = 10;
+  const claimCost = economy.getClaimCost(BASE_CLAIM);
 
   const handleClaimReward = useCallback(async () => {
     if (!economy.canClaimReward() || adLoading) return;
+    const cost = economy.getClaimCost(BASE_CLAIM);
     const totalPoints = goldToPoints(ecoState.totalGoldGrams);
-    if (totalPoints < CLAIM_POINTS) { setWithdrawMsg(`${CLAIM_POINTS}P부터 전환 가능해요.`); return; }
+    if (totalPoints < cost) { setWithdrawMsg(`${cost}P부터 전환 가능해요.`); return; }
     setAdLoading(true);
     setWithdrawMsg('');
     haptic('tap');
     const rewarded = await showRewardAd();
     if (!rewarded) { setAdLoading(false); return; }
-    const result = await grantGoldReward('01KRHZY8VK6WCXBT43AAD0TJ1Z', CLAIM_POINTS);
+    const result = await grantGoldReward('01KRHZY8VK6WCXBT43AAD0TJ1Z', BASE_CLAIM);
     if (result.success) {
-      economy.withdrawGold(pointsToGold(CLAIM_POINTS));
+      economy.withdrawGold(pointsToGold(cost));
+      economy.addClaim();
       refreshEco();
-      setWithdrawMsg(`토스 포인트 ${CLAIM_POINTS}P 지급 완료!`);
+      setWithdrawMsg(`토스 포인트 ${BASE_CLAIM}P 지급 완료!`);
       haptic('confetti');
     } else { setWithdrawMsg(result.message); }
     setAdLoading(false);
@@ -456,7 +459,7 @@ function App() {
               <button
                 className="list-row"
                 onClick={handleClaimReward}
-                disabled={adLoading || goldToPoints(ecoState.totalGoldGrams) < CLAIM_POINTS}
+                disabled={adLoading || goldToPoints(ecoState.totalGoldGrams) < claimCost}
               >
                 <div className="list-row-left">
                   <div className="list-row-icon gold">
@@ -467,9 +470,9 @@ function App() {
                       금 <strong>{formatGold(ecoState.totalGoldGrams)}g</strong> 모았어요
                     </div>
                     <div className="list-row-desc">
-                      {goldToPoints(ecoState.totalGoldGrams) >= CLAIM_POINTS
-                        ? `광고 보고 ${CLAIM_POINTS}P 받기 (보유 ${goldToPoints(ecoState.totalGoldGrams)}P)`
-                        : `${CLAIM_POINTS}P부터 전환 가능 (보유 ${goldToPoints(ecoState.totalGoldGrams)}P)`}
+                      {goldToPoints(ecoState.totalGoldGrams) >= claimCost
+                        ? `광고 보고 ${BASE_CLAIM}P 받기 (필요 ${claimCost}P · 보유 ${goldToPoints(ecoState.totalGoldGrams)}P)`
+                        : `${claimCost}P부터 전환 가능 (보유 ${goldToPoints(ecoState.totalGoldGrams)}P)`}
                     </div>
                   </div>
                 </div>

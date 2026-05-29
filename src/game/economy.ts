@@ -20,6 +20,8 @@ export interface EconomyState {
   checkinCount: number; // 현재 사이클 누적 출석 일수
   lastCheckinDate: string; // 마지막 출석 날짜
   todayCheckedIn: boolean; // 오늘 출석 완료 여부
+  // 포인트 환전
+  todayClaims: number; // 오늘 환전 횟수
 }
 
 function getTodayStr(): string {
@@ -41,6 +43,7 @@ function createDefaultState(): EconomyState {
     checkinCount: 0,
     lastCheckinDate: '',
     todayCheckedIn: false,
+    todayClaims: 0,
   };
 }
 
@@ -53,6 +56,7 @@ function resetIfNewDay(state: EconomyState): EconomyState {
       todayAdAttempts: 0,
       todayAdsWatched: 0,
       todayCheckedIn: false,
+      todayClaims: 0,
       lastPlayDate: today,
     };
   }
@@ -267,8 +271,23 @@ export class Economy {
 
   // --- Toss 포인트 전환 (금 → 포인트, 부분 차감) ---
 
+  static readonly FREE_CLAIMS = 5; // 하루 5회까지 동일 비용
+
   canClaimReward(): boolean {
     return this.state.totalGoldGrams > 0;
+  }
+
+  getClaimCost(basePoints: number): number {
+    this.state = resetIfNewDay(this.state);
+    if (this.state.todayClaims < Economy.FREE_CLAIMS) return basePoints;
+    const penalty = this.state.todayClaims - Economy.FREE_CLAIMS;
+    return basePoints * Math.pow(2, penalty + 1);
+  }
+
+  addClaim(): void {
+    this.state = resetIfNewDay(this.state);
+    this.state.todayClaims++;
+    this.save();
   }
 
   withdrawGold(grams: number): void {
